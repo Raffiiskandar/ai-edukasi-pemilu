@@ -1,0 +1,211 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background: #f5f7fa;
+}
+
+/* HEADER */
+.header {
+    background: #d32f2f;
+    padding: 18px;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+/* LOGIN */
+.login-card {
+    background: white;
+    width: 320px;
+    margin: auto;
+    margin-top: 80px;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* INPUT */
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    outline: none;
+}
+
+input:focus {
+    border-color: #d32f2f;
+}
+
+/* BUTTON */
+button {
+    background: #d32f2f;
+    color: white;
+    border: none;
+    padding: 12px;
+    margin-top: 10px;
+    width: 100%;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #b71c1c;
+}
+
+/* MENU */
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 20px;
+}
+
+.menu-card {
+    background: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: 0.2s;
+}
+
+.menu-card:hover {
+    transform: translateY(-4px);
+}
+
+/* CARD */
+.card {
+    background: white;
+    margin: 20px;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* ================= AI CHAT ================= */
+
+.chat {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 65vh;
+    overflow-y: auto;
+}
+
+/* AI bubble */
+.hasil {
+    background: #f1f3f6;
+    padding: 12px 15px;
+    border-radius: 15px;
+    max-width: 75%;
+    align-self: flex-start;
+    font-size: 14px;
+}
+
+/* USER bubble */
+.user {
+    background: #d32f2f;
+    color: white;
+    padding: 12px 15px;
+    border-radius: 15px;
+    max-width: 75%;
+    align-self: flex-end;
+    font-size: 14px;
+}
+
+/* INPUT CHAT */
+.chat-input {
+    position: fixed;
+    bottom: 65px;
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background: #fff;
+    border-top: 1px solid #eee;
+}
+
+.chat-input input {
+    flex: 1;
+}
+
+.chat-input button {
+    width: auto;
+    padding: 10px 15px;
+}
+#reader video,
+video {
+    width: 300px !important;
+    height: auto;
+    border-radius: 10px;
+}
+
+#reader canvas {
+    width: 300px !important;
+    height: auto;
+}
+
+.login-card {
+    max-width: 350px;
+    margin: auto;
+}
+/* ================= NAVBAR ================= */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    background: white;
+    padding: 10px;
+    border-top: 1px solid #eee;
+}
+
+.bottom-nav div {
+    font-size: 12px;
+    text-align: center;
+    color: #666;
+}
+
+.bottom-nav div:hover {
+    color: #d32f2f;
+}
+.scan-box{
+    position: absolute;
+    border: 3px solid red;
+    width: 250px;
+    height: 120px;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    border-radius: 10px;
+}
+.scan-guide{
+    position:absolute;
+    bottom:10px;
+    left:50%;
+    transform:translateX(-50%);
+    color:white;
+    background:rgba(0,0,0,0.6);
+    padding:6px 12px;
+    border-radius:8px;
+    font-size:14px;
+    pointer-events:none;
+}
+.camera-container{
+    position: relative;
+    width: 300px;
+    margin: auto;
+}
+video{
+    object-fit: cover;
+}

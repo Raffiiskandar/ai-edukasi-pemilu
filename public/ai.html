@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KPU Edukasi - AI KPU</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:system-ui,sans-serif;background:#f5f5f5;color:#1a1a1a;}
+.app{display:flex;flex-direction:column;min-height:100vh;}
+.topbar{background:#c0392b;color:#fff;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:100;}
+.topbar-brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;}
+.topbar-brand .logo{width:34px;height:34px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.topbar-brand .logo i{color:#c0392b;font-size:20px;}
+.topbar-right{display:flex;align-items:center;gap:10px;font-size:13px;opacity:.9;}
+.avatar{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;font-size:14px;}
+.nav{background:#fff;border-bottom:1px solid #e0e0e0;display:flex;padding:0 20px;position:sticky;top:56px;z-index:99;}
+.nav-btn{padding:14px 18px;font-size:14px;border:none;background:none;cursor:pointer;color:#666;border-bottom:2px solid transparent;display:flex;align-items:center;gap:6px;transition:all .2s;text-decoration:none;}
+.nav-btn.active{color:#c0392b;border-bottom-color:#c0392b;font-weight:500;}
+.nav-btn:hover:not(.active){color:#c0392b;background:#fff5f5;}
+.page{padding:20px;max-width:1100px;margin:0 auto;width:100%;}
+.chat-wrap{background:#fff;border-radius:14px;border:1px solid #eee;overflow:hidden;display:flex;flex-direction:column;}
+.chat-head{background:#c0392b;padding:16px 20px;color:#fff;display:flex;align-items:center;gap:12px;}
+.ai-avatar{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.chat-head-info h3{font-size:15px;font-weight:500;}
+.chat-head-info p{font-size:12px;opacity:.8;margin-top:2px;}
+.online-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;display:inline-block;margin-right:4px;}
+.chat-msgs{height:460px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;background:#f9f9f9;}
+.msg{display:flex;gap:10px;max-width:85%;}
+.msg.user{align-self:flex-end;flex-direction:row-reverse;}
+.msg-bubble{padding:10px 14px;border-radius:12px;font-size:14px;line-height:1.6;}
+.msg.bot .msg-bubble{background:#fff;border:1px solid #eee;color:#1a1a1a;border-radius:4px 12px 12px 12px;}
+.msg.user .msg-bubble{background:#c0392b;color:#fff;border-radius:12px 4px 12px 12px;}
+.msg-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.bot-av{background:#fff0f0;color:#c0392b;border:1px solid #eee;}
+.user-av{background:#c0392b;color:#fff;}
+.suggestions{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-bottom:1px solid #f0f0f0;background:#fff;}
+.sug-btn{padding:6px 14px;border-radius:20px;border:1px solid #ddd;background:#fff;font-size:13px;color:#c0392b;cursor:pointer;transition:all .2s;font-family:inherit;}
+.sug-btn:hover{background:#fff0f0;border-color:#c0392b;}
+.chat-input-area{border-top:1px solid #eee;padding:14px 16px;display:flex;gap:10px;align-items:flex-end;background:#fff;}
+.chat-input{flex:1;border:1px solid #ddd;border-radius:10px;padding:10px 14px;font-size:14px;resize:none;font-family:inherit;outline:none;max-height:100px;line-height:1.5;}
+.chat-input:focus{border-color:#c0392b;}
+.chat-send{width:40px;height:40px;border-radius:50%;background:#c0392b;border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s;}
+.chat-send:hover{background:#a93226;}
+.chat-send:disabled{background:#ccc;cursor:not-allowed;}
+.typing-dot{width:7px;height:7px;border-radius:50%;background:#bbb;display:inline-block;animation:bounce .9s infinite;}
+.typing-dot:nth-child(2){animation-delay:.2s;}
+.typing-dot:nth-child(3){animation-delay:.4s;}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-6px);}}
+.msg-bubble strong{font-weight:600;}
+.msg-bubble ul{margin:6px 0 6px 18px;}
+.msg-bubble li{margin-bottom:3px;}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="topbar-brand">
+      <div class="logo"><i class="ti ti-building-community"></i></div>
+      KPU Edukasi
+    </div>
+    <div class="topbar-right">
+      <i class="ti ti-bell" style="font-size:18px;cursor:pointer;"></i>
+      <div class="avatar"><i class="ti ti-user" style="font-size:15px;"></i></div>
+      <span id="nama-user">Siswa</span>
+    </div>
+  </div>
+
+  <div class="nav">
+    <a class="nav-btn" href="dashboard.html"><i class="ti ti-home"></i> Beranda</a>
+    <a class="nav-btn" href="materi.html"><i class="ti ti-book"></i> Materi</a>
+    <a class="nav-btn active" href="ai.html"><i class="ti ti-robot"></i> AI KPU</a>
+  </div>
+
+  <div class="page">
+    <div class="chat-wrap">
+      <div class="chat-head">
+        <div class="ai-avatar" style="overflow:hidden; padding:0;">
+      <img src="foto-sayaka.jpg" style="width:100%; height:100%; object-fit:cover; border-radius:50%;" />
+    </div>
+        <div class="chat-head-info">
+          <h3>Sayaka AI</h3>
+          <p><span class="online-dot"></span>Siap menjawab pertanyaan seputar KPU & Pemilu</p>
+        </div>
+      </div>
+      <div class="suggestions" id="suggestions">
+        <button class="sug-btn" onclick="sendSuggestion(this)">Apa itu KPU?</button>
+        <button class="sug-btn" onclick="sendSuggestion(this)">Bagaimana cara mencoblos?</button>
+        <button class="sug-btn" onclick="sendSuggestion(this)">Syarat menjadi pemilih?</button>
+        <button class="sug-btn" onclick="sendSuggestion(this)">Apa itu Pilkada?</button>
+        <button class="sug-btn" onclick="sendSuggestion(this)">Asas pemilu Indonesia?</button>
+      </div>
+      <div class="chat-msgs" id="chat-msgs">
+        <div class="msg bot">
+          <div class="msg-av bot-av"><i class="ti ti-robot" style="font-size:14px;"></i></div>
+          <div class="msg-bubble">Halo! Saya <strong>Sayaka AI</strong> 👋<br><br>Saya siap membantu kamu memahami tentang <strong>sistem pemilu Indonesia</strong>, <strong>hak pilih</strong>, <strong>cara mencoblos</strong>, dan berbagai informasi seputar KPU. Silakan tanyakan apa saja!</div>
+        </div>
+      </div>  
+      <div class="chat-input-area">
+        <textarea class="chat-input" id="chat-input" rows="1" placeholder="Tanyakan seputar KPU & pemilu..."></textarea>
+        <button class="chat-send" id="send-btn" onclick="sendMsg()" aria-label="Kirim pesan"><i class="ti ti-send" style="font-size:16px;"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const history = [];
+
+function formatText(text) {
+  return text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+    .replace(/^- (.+)/gm, '<li>$1</li>')
+    .replace(/(<li>.*<\/li>)/s, '<ul>$1</ul>')
+    .replace(/\n/g, '<br>');
+}
+
+function addMsg(text, role) {
+  const msgs = document.getElementById('chat-msgs');
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  const icon = role === 'bot'
+    ? `<div class="msg-av bot-av"><i class="ti ti-robot"></i></div>`
+    : `<div class="msg-av user-av"><i class="ti ti-user"></i></div>`;
+  const content = role === 'bot' ? formatText(text) : text.replace(/\n/g,'<br>');
+  div.innerHTML = `${icon}<div class="msg-bubble">${content}</div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+  const msgs = document.getElementById('chat-msgs');
+  const div = document.createElement('div');
+  div.className = 'msg bot';
+  div.id = 'typing';
+  div.innerHTML = `
+    <div class="msg-av bot-av"><i class="ti ti-robot"></i></div>
+    <div class="msg-bubble">
+      <span class="typing-dot"></span>
+      <span class="typing-dot"></span>
+      <span class="typing-dot"></span>
+    </div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typing');
+  if (t) t.remove();
+}
+
+async function sendMsg() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+
+  input.value = '';
+  input.style.height = 'auto';
+  document.getElementById('suggestions').style.display = 'none';
+  document.getElementById('send-btn').disabled = true;
+
+  addMsg(text, 'user');
+  history.push({ role: 'user', content: text });
+  showTyping();
+
+  try {
+    const response = await fetch('http://localhost:3000/api/ai-chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ history })
+    });
+
+    const data = await response.json();
+    removeTyping();
+
+    if (data.reply) {
+  const reply = data.reply;
+      history.push({ role: 'assistant', content: reply });
+      addMsg(reply, 'bot');
+    } else {
+      addMsg('Maaf, terjadi kesalahan. Silakan coba lagi.', 'bot');
+    }
+ } catch (err) {
+    removeTyping();
+    addMsg('Error: ' + err.message + ' | ' + err.toString(), 'bot');
+    console.error(err);
+  }
+
+  document.getElementById('send-btn').disabled = false;
+  input.focus();
+}
+
+function sendSuggestion(btn) {
+  document.getElementById('chat-input').value = btn.textContent;
+  sendMsg();
+}
+
+document.getElementById('chat-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMsg();
+  }
+});
+
+document.getElementById('chat-input').addEventListener('input', function () {
+  this.style.height = 'auto';
+  this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+});
+
+const savedNama = localStorage.getItem('kpu_nama');
+if (savedNama) document.getElementById('nama-user').textContent = savedNama;
+</script>
+</body>
+</html>

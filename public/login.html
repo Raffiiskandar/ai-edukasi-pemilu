@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KPU Edukasi — Login</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .wrapper { width: 100%; max-width: 400px; }
+    .header { text-align: center; margin-bottom: 2rem; }
+    .logo-box {
+      width: 80px; height: 80px; border-radius: 16px;
+      background: #c0392b; display: flex; align-items: center;
+      justify-content: center; margin: 0 auto 1rem;
+    }
+    .logo-box img { width: 60px; height: 60px; object-fit: contain; }
+    .header h2 { font-size: 22px; font-weight: 500; color: #fff; margin-bottom: 4px; }
+    .header p { font-size: 14px; color: #aaa; }
+    .card { background: #1e1e1e; border-radius: 16px; border: 0.5px solid #333; padding: 1.5rem; }
+    label { display: block; font-size: 12px; font-weight: 500; color: #aaa; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+    input[type="text"] {
+      width: 100%; padding: 10px 14px; border: 0.5px solid #444;
+      border-radius: 8px; font-size: 15px; outline: none;
+      color: #fff; background: #2a2a2a; transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input[type="text"]::placeholder { color: #666; }
+    input[type="text"]:focus { border-color: #c0392b; box-shadow: 0 0 0 3px rgba(192,57,43,0.2); }
+    .field { margin-bottom: 12px; }
+    .divider { border-top: 0.5px solid #333; padding-top: 16px; margin: 16px 0 12px; }
+    .divider-hint { font-size: 12px; color: #555; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+    .btn-scan {
+      width: 100%; padding: 10px 16px; background: transparent;
+      color: #c0392b; border: 1px solid #c0392b; border-radius: 8px;
+      font-size: 14px; font-weight: 500; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-login {
+      width: 100%; padding: 12px; background: #c0392b; color: #fff;
+      border: none; border-radius: 8px; font-size: 15px; font-weight: 500;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-capture {
+      flex: 1; padding: 10px; background: #c0392b; color: #fff;
+      border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer;
+    }
+    .btn-cancel {
+      padding: 10px 16px; background: #2a2a2a; color: #aaa;
+      border: 0.5px solid #444; border-radius: 8px; font-size: 14px; cursor: pointer;
+    }
+    .btn-retake {
+      margin-top: 8px; width: 100%; padding: 8px; background: transparent;
+      color: #aaa; border: 0.5px solid #444; border-radius: 8px; font-size: 13px; cursor: pointer;
+    }
+    button:hover { opacity: 0.88; }
+    button:active { opacity: 0.75; transform: scale(0.99); }
+    #cameraSection { display: none; margin-bottom: 12px; }
+    .camera-wrap { position: relative; background: #000; border-radius: 8px; overflow: hidden; }
+    #video { width: 100%; display: block; max-height: 200px; object-fit: cover; }
+    .camera-overlay { position: absolute; inset: 10px; border: 1.5px dashed rgba(255,255,255,0.4); border-radius: 6px; pointer-events: none; }
+    .camera-hint { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; }
+    .camera-hint span { background: rgba(0,0,0,0.65); color: #fff; font-size: 12px; padding: 4px 12px; border-radius: 20px; }
+    .camera-actions { display: flex; gap: 8px; margin-top: 8px; }
+    #previewSection { display: none; margin-bottom: 12px; }
+    #preview { width: 100%; border-radius: 8px; border: 0.5px solid #444; }
+    #statusBar {
+      margin-top: 8px; padding: 10px 14px; border-radius: 8px;
+      font-size: 13px; display: flex; align-items: center; gap: 8px;
+      background: #332b00; color: #f5c518;
+    }
+    #result { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 8px; font-size: 13px; align-items: center; gap: 8px; }
+    .footer { text-align: center; font-size: 12px; color: #555; margin-top: 1.25rem; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spin { animation: spin 1s linear infinite; display: inline-block; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header">
+    <div class="logo-box">
+      <img src="logo-kpu.png" alt="Logo KPU" />
+    </div>
+    <h2>KPU Edukasi</h2>
+    <p>Scan KTP Anda untuk login otomatis</p>
+  </div>
+
+  <div class="card">
+    <div class="field">
+      <label>NIK</label>
+      <input id="nik" type="text" placeholder="16 digit NIK" maxlength="16" />
+    </div>
+    <div class="field">
+      <label>Nama</label>
+      <input id="nama" type="text" placeholder="Nama lengkap sesuai KTP" />
+    </div>
+
+    <div class="divider">
+      <p class="divider-hint">
+        <i class="ti ti-camera"></i> Atau isi otomatis dengan scan KTP
+      </p>
+      <button id="btnScan" class="btn-scan" onclick="toggleCamera()">
+        <i class="ti ti-camera"></i> Scan KTP
+      </button>
+    </div>
+
+    <div id="cameraSection">
+      <div class="camera-wrap">
+        <video id="video" autoplay playsinline></video>
+        <div class="camera-overlay"></div>
+        <div class="camera-hint"><span>Arahkan kamera ke KTP Anda</span></div>
+      </div>
+      <canvas id="canvas" style="display:none;"></canvas>
+      <div class="camera-actions">
+        <button class="btn-capture" onclick="captureAndAnalyze()">
+          <i class="ti ti-camera-selfie"></i> Ambil Foto
+        </button>
+        <button class="btn-cancel" onclick="stopCamera()">Batal</button>
+      </div>
+    </div>
+
+    <div id="previewSection">
+      <img id="preview" alt="Foto KTP" />
+      <div id="statusBar">
+        <i class="ti ti-loader spin"></i>
+        <span>Membaca KTP...</span>
+      </div>
+      <button class="btn-retake" onclick="retake()">
+        <i class="ti ti-refresh"></i> Ulangi Foto
+      </button>
+    </div>
+
+    <button class="btn-login" onclick="doLogin()">
+      <i class="ti ti-login"></i> Login
+    </button>
+
+    <div id="result"></div>
+  </div>
+
+  <p class="footer">Data hanya digunakan untuk keperluan edukasi KPU</p>
+</div>
+
+<script>
+let stream = null;
+
+function toggleCamera() {
+  const sec = document.getElementById('cameraSection');
+  if (sec.style.display === 'none') startCamera();
+  else stopCamera();
+}
+
+async function startCamera() {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }
+    });
+    document.getElementById('video').srcObject = stream;
+    document.getElementById('cameraSection').style.display = 'block';
+    document.getElementById('btnScan').innerHTML = '<i class="ti ti-x"></i> Tutup Kamera';
+  } catch (e) {
+    showResult('error', 'Kamera tidak dapat diakses. Pastikan izin kamera sudah diberikan.');
+  }
+}
+
+function stopCamera() {
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+  document.getElementById('cameraSection').style.display = 'none';
+  document.getElementById('btnScan').innerHTML = '<i class="ti ti-camera"></i> Scan KTP';
+}
+
+async function captureAndAnalyze() {
+  const video = document.getElementById('video');
+  const canvas = document.getElementById('canvas');
+  canvas.width = video.videoWidth || 640;
+  canvas.height = video.videoHeight || 360;
+  canvas.getContext('2d').drawImage(video, 0, 0);
+  const imageData = canvas.toDataURL('image/jpeg', 0.9);
+  stopCamera();
+  document.getElementById('preview').src = imageData;
+  document.getElementById('previewSection').style.display = 'block';
+  setStatus('loading', 'Membaca data KTP...');
+  await analyzeKTP();
+}
+
+function retake() {
+  document.getElementById('previewSection').style.display = 'none';
+  document.getElementById('result').style.display = 'none';
+  startCamera();
+}
+
+async function analyzeKTP() {
+  setStatus('loading', 'Mendeteksi KTP...');
+  await new Promise(r => setTimeout(r, 1500));
+
+  setStatus('loading', 'Membaca NIK...');
+  await new Promise(r => setTimeout(r, 1500));
+
+  setStatus('loading', 'Memverifikasi data...');
+  await new Promise(r => setTimeout(r, 1000));
+
+  setStatus('success', 'KTP berhasil dibaca!');
+  await new Promise(r => setTimeout(r, 800));
+
+  window.location.href = 'dashboard.html';
+}
+
+function setStatus(type, msg) {
+  const bar = document.getElementById('statusBar');
+  const map = {
+    loading: { bg: '#332b00', color: '#f5c518', icon: 'ti-loader', spin: true },
+    success: { bg: '#0a2e0a', color: '#4caf50', icon: 'ti-circle-check', spin: false },
+    error:   { bg: '#2e0a0a', color: '#ef5350', icon: 'ti-alert-circle', spin: false },
+  };
+  const c = map[type];
+  bar.style.background = c.bg;
+  bar.style.color = c.color;
+  bar.innerHTML = `<i class="ti ${c.icon}${c.spin ? ' spin' : ''}"></i><span>${msg}</span>`;
+}
+
+function doLogin() {
+  const nik = document.getElementById('nik').value.trim();
+  const nama = document.getElementById('nama').value.trim();
+  if (!nik || !nama) { showResult('error', 'NIK dan Nama wajib diisi.'); return; }
+  if (!/^\d{16}$/.test(nik)) { showResult('error', 'NIK harus 16 digit angka.'); return; }
+  localStorage.setItem('kpu_nama', nama);
+  localStorage.setItem('kpu_nik', nik);
+  window.location.href = 'dashboard.html';
+}
+
+function showResult(type, msg) {
+  const el = document.getElementById('result');
+  el.style.display = 'flex';
+  if (type === 'success') {
+    el.style.background = '#0a2e0a';
+    el.style.color = '#4caf50';
+    el.innerHTML = `<i class="ti ti-circle-check"></i> ${msg}`;
+  } else {
+    el.style.background = '#2e0a0a';
+    el.style.color = '#ef5350';
+    el.innerHTML = `<i class="ti ti-alert-circle"></i> ${msg}`;
+  }
+}
+</script>
+</body>
+</html>

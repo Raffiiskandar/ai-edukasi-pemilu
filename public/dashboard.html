@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KPU Edukasi - Beranda</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --red: #c0392b;
+  --red-dark: #a93226;
+  --red-light: #fff0f0;
+  --bg: #f2f2f2;
+  --surface: #ffffff;
+  --border: #e8e8e8;
+  --text: #1a1a1a;
+  --muted: #888;
+  --radius: 12px;
+  --radius-lg: 16px;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  background: var(--red);
+  color: #fff;
+  height: 56px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(192,57,43,0.3);
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.logo-box {
+  width: 34px;
+  height: 34px;
+  background: #fff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.topbar-right .notif {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.topbar-right .notif:hover { background: rgba(255,255,255,0.25); }
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  border: 2px solid rgba(255,255,255,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.user-name {
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.95;
+}
+
+/* ── NAV ── */
+.nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  padding: 0 24px;
+  position: sticky;
+  top: 56px;
+  z-index: 99;
+  gap: 4px;
+}
+
+.nav-btn {
+  padding: 0 18px;
+  height: 48px;
+  font-size: 14px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.2s;
+  text-decoration: none;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.nav-btn.active {
+  color: var(--red);
+  border-bottom-color: var(--red);
+  font-weight: 500;
+}
+
+.nav-btn:hover:not(.active) {
+  color: var(--red);
+  background: var(--red-light);
+}
+
+/* ── PAGE WRAPPER ── */
+.page {
+  padding: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--red);
+  border-radius: var(--radius-lg);
+  padding: 32px 36px;
+  color: #fff;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  right: -40px;
+  top: -40px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  right: 60px;
+  bottom: -60px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+}
+
+.hero-deco {
+  position: absolute;
+  right: 32px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 90px;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.hero h1 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.hero p {
+  font-size: 14px;
+  opacity: 0.88;
+  line-height: 1.75;
+  max-width: 520px;
+}
+
+/* ── STATS ── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  border: 1px solid var(--border);
+  text-align: center;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.stat-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  transform: translateY(-2px);
+}
+
+.stat-num {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--red);
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+/* ── SECTION TITLE ── */
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+
+/* ── NEWS ── */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.news-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.news-card:hover {
+  border-color: var(--red);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(192,57,43,0.1);
+}
+
+.news-img {
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+}
+
+.news-body {
+  padding: 14px;
+}
+
+.news-tag {
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--red-light);
+  color: var(--red);
+  padding: 3px 9px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.news-title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.news-date {
+  font-size: 11px;
+  color: #bbb;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ── INFO ROW ── */
+.info-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.info-box {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 18px;
+}
+
+.info-box-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.info-box-head i {
+  font-size: 18px;
+  color: var(--red);
+}
+
+.info-item {
+  font-size: 13px;
+  color: #555;
+  padding: 7px 0;
+  border-bottom: 1px solid #f5f5f5;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.info-item:last-child { border: none; }
+
+.info-item i {
+  font-size: 14px;
+  color: var(--red);
+  flex-shrink: 0;
+}
+
+/* ── QUICK LINKS ── */
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.quick-link {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 16px 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: all 0.2s;
+  text-decoration: none;
+  color: inherit;
+}
+
+.quick-link:hover {
+  border-color: var(--red);
+  background: var(--red-light);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(192,57,43,0.08);
+}
+
+.ql-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--red-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ql-icon i {
+  color: var(--red);
+  font-size: 21px;
+}
+
+.ql-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ql-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .page { padding: 16px; }
+  .hero { padding: 24px 20px; }
+  .hero-deco { display: none; }
+  .topbar { padding: 0 16px; }
+  .nav { padding: 0 12px; }
+  .nav-btn { padding: 0 12px; font-size: 13px; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">
+    <div class="logo-box">
+      <img src="logo-kpu.png" alt="Logo KPU" />
+    </div>
+    KPU Edukasi
+  </div>
+  <div class="topbar-right">
+    <div class="notif"><i class="ti ti-bell" style="font-size:18px;"></i></div>
+    <div class="avatar"><i class="ti ti-user" style="font-size:15px;"></i></div>
+    <span class="user-name" id="nama-user">Siswa</span>
+  </div>
+</div>
+
+<div class="nav">
+  <a class="nav-btn active" href="dashboard.html">
+    <i class="ti ti-home"></i> Beranda
+  </a>
+  <a class="nav-btn" href="materi.html">
+    <i class="ti ti-book"></i> Materi
+  </a>
+  <a class="nav-btn" href="ai.html">
+    <i class="ti ti-robot"></i> AI KPU
+  </a>
+</div>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-deco"><i class="ti ti-building-community"></i></div>
+    <h1>Selamat Datang di KPU Edukasi 🗳️</h1>
+    <p>Platform edukasi demokrasi dan kepemiluan untuk generasi muda Indonesia. Pelajari sistem pemilu, hak pilih, dan pentingnya partisipasi demokratis.</p>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num">12</div>
+      <div class="stat-label"><i class="ti ti-book" style="font-size:12px;"></i> Modul Materi</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">4</div>
+      <div class="stat-label"><i class="ti ti-category" style="font-size:12px;"></i> Topik Utama</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">2024</div>
+      <div class="stat-label"><i class="ti ti-calendar" style="font-size:12px;"></i> Tahun Pemilu</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">204 jt</div>
+      <div class="stat-label"><i class="ti ti-users" style="font-size:12px;"></i> DPT Nasional</div>
+    </div>
+  </div>
+
+  <!-- BERITA -->
+  <div class="section-title">
+    <i class="ti ti-news" style="color:var(--red);font-size:18px;"></i>
+    Berita & Informasi KPU
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="news-img" style="background:#fff0f0;">🗳️</div>
+      <div class="news-body">
+        <span class="news-tag">Pemilu 2024</span>
+        <div class="news-title">KPU Tetapkan DPT Pemilu 2024 Sebanyak 204,8 Juta Pemilih</div>
+        <div class="news-date"><i class="ti ti-calendar" style="font-size:11px;"></i> 2 Juni 2023</div>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-img" style="background:#e8f0fb;">📋</div>
+      <div class="news-body">
+        <span class="news-tag" style="background:#e8f0fb;color:#185fa5;">Pendaftaran</span>
+        <div class="news-title">Cara Cek Status Pemilih di Sidalih KPU Online</div>
+        <div class="news-date"><i class="ti ti-calendar" style="font-size:11px;"></i> 15 Mei 2023</div>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-img" style="background:#eaf3de;">🏛️</div>
+      <div class="news-body">
+        <span class="news-tag" style="background:#eaf3de;color:#3b6d11;">Edukasi</span>
+        <div class="news-title">Pentingnya Partisipasi Pemilih Muda di Pemilu 2024</div>
+        <div class="news-date"><i class="ti ti-calendar" style="font-size:11px;"></i> 10 April 2023</div>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-img" style="background:#faeeda;">⚖️</div>
+      <div class="news-body">
+        <span class="news-tag" style="background:#faeeda;color:#854f0b;">Regulasi</span>
+        <div class="news-title">Regulasi Baru Kampanye di Media Sosial Menjelang Pemilu</div>
+        <div class="news-date"><i class="ti ti-calendar" style="font-size:11px;"></i> 1 Maret 2023</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFO BOXES -->
+  <div class="info-row">
+    <div class="info-box">
+      <div class="info-box-head"><i class="ti ti-calendar-event"></i> Tahapan Pemilu 2024</div>
+      <div class="info-item"><i class="ti ti-check"></i> Pemutakhiran DPT</div>
+      <div class="info-item"><i class="ti ti-check"></i> Pendaftaran Partai & Calon</div>
+      <div class="info-item"><i class="ti ti-check"></i> Kampanye (Nov 2023 – Feb 2024)</div>
+      <div class="info-item"><i class="ti ti-check"></i> Pemungutan Suara: 14 Feb 2024</div>
+      <div class="info-item"><i class="ti ti-check"></i> Penetapan Hasil Pemilu</div>
+    </div>
+    <div class="info-box">
+      <div class="info-box-head"><i class="ti ti-list-check"></i> Jenis Pemilihan Indonesia</div>
+      <div class="info-item"><i class="ti ti-chevron-right"></i> Pemilu Presiden & Wapres</div>
+      <div class="info-item"><i class="ti ti-chevron-right"></i> Pemilu Legislatif DPR RI</div>
+      <div class="info-item"><i class="ti ti-chevron-right"></i> Pemilu DPD RI</div>
+      <div class="info-item"><i class="ti ti-chevron-right"></i> Pemilu DPRD Provinsi & Kab/Kota</div>
+      <div class="info-item"><i class="ti ti-chevron-right"></i> Pilkada Gubernur & Bupati/Wali Kota</div>
+    </div>
+    <div class="info-box">
+      <div class="info-box-head"><i class="ti ti-scale"></i> Asas Pemilu (LUBER JURDIL)</div>
+      <div class="info-item"><i class="ti ti-circle-dot"></i> Langsung</div>
+      <div class="info-item"><i class="ti ti-circle-dot"></i> Umum</div>
+      <div class="info-item"><i class="ti ti-circle-dot"></i> Bebas</div>
+      <div class="info-item"><i class="ti ti-circle-dot"></i> Rahasia</div>
+      <div class="info-item"><i class="ti ti-circle-dot"></i> Jujur & Adil</div>
+    </div>
+  </div>
+
+  <!-- AKSES CEPAT -->
+  <div class="section-title">
+    <i class="ti ti-rocket" style="color:var(--red);font-size:18px;"></i>
+    Akses Cepat
+  </div>
+  <div class="quick-grid">
+    <a class="quick-link" href="materi.html">
+      <div class="ql-icon"><i class="ti ti-book"></i></div>
+      <div>
+        <div class="ql-title">Materi KPU</div>
+        <div class="ql-sub">12 modul tersedia</div>
+      </div>
+    </a>
+    <a class="quick-link" href="ai.html">
+      <div class="ql-icon"><i class="ti ti-robot"></i></div>
+      <div>
+        <div class="ql-title">Tanya AI KPU</div>
+        <div class="ql-sub">Jawab pertanyaanmu</div>
+      </div>
+    </a>
+  </div>
+
+</div>
+
+<script>
+const savedNama = localStorage.getItem('kpu_nama');
+if (savedNama) document.getElementById('nama-user').textContent = savedNama;
+</script>
+</body>
+</html>
